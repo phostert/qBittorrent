@@ -28,7 +28,9 @@
 
 #pragma once
 
-#include "global.h"
+#include <QString>
+
+using namespace Qt::Literals::StringLiterals;
 
 // Because of the poor handling of UTF-8 characters in MSVC (emits warning C4819),
 // we put all problematic UTF-8 chars/strings in this file.
@@ -44,7 +46,7 @@ inline const QString C_LOCALE_ARABIC = u"عربي"_s;
 inline const QString C_LOCALE_ARMENIAN = u"Հայերեն"_s;
 inline const QString C_LOCALE_AZERBAIJANI = u"Azərbaycan dili"_s;
 inline const QString C_LOCALE_BASQUE = u"Euskara"_s;
-inline const QString C_LOCALE_BOSNIAN = u"Босански"_s;
+inline const QString C_LOCALE_BOSNIAN = u"Bosanski"_s;
 inline const QString C_LOCALE_BULGARIAN = u"Български"_s;
 inline const QString C_LOCALE_BYELORUSSIAN = u"Беларуская"_s;
 inline const QString C_LOCALE_CATALAN = u"Català"_s;
@@ -98,5 +100,5 @@ inline const QString C_LOCALE_SWEDISH = u"Svenska"_s;
 inline const QString C_LOCALE_THAI = u"ไทย"_s;
 inline const QString C_LOCALE_TURKISH = u"Türkçe"_s;
 inline const QString C_LOCALE_UKRAINIAN = u"Українська"_s;
-inline const QString C_LOCALE_UZBEK = u"أۇزبېك‎"_s;
+inline const QString C_LOCALE_UZBEK = u"أۇزبېك"_s;
 inline const QString C_LOCALE_VIETNAMESE = u"Tiếng Việt"_s;

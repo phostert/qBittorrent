@@ -39,6 +39,7 @@
 
 #include "base/logger.h"
 #include "base/path.h"
+#include "base/profile.h"
 #include "base/preferences.h"
 #include "uithemecommon.h"
 
@@ -55,6 +56,11 @@ namespace
         const QPalette palette = qApp->palette();
         const QColor &color = palette.color(QPalette::Active, QPalette::Base);
         return (color.lightness() < 127);
+    }
+
+    Path resolveThemePath(const Path &themePath)
+    {
+        return (themePath.isAbsolute() ? themePath : (Profile::instance()->location(SpecialFolder::Config) / themePath));
     }
 }
 
@@ -74,9 +80,7 @@ void UIThemeManager::initInstance()
 
 UIThemeManager::UIThemeManager()
     : m_useCustomTheme {Preferences::instance()->useCustomUITheme()}
-#ifdef QBT_HAS_COLORSCHEME_OPTION
     , m_colorSchemeSetting {u"Appearance/ColorScheme"_s}
-#endif
     , m_trayIconStyleSetting {u"Appearance/TrayIconStyle"_s}
 #if (defined(Q_OS_UNIX) && !defined(Q_OS_MACOS))
     , m_useSystemIcons {Preferences::instance()->useSystemIcons()}
@@ -92,15 +96,13 @@ UIThemeManager::UIThemeManager()
             LogMsg(tr("Set app style failed. Unknown style: \"%1\"").arg(styleName), Log::WARNING);
     }
 
-#ifdef QBT_HAS_COLORSCHEME_OPTION
     applyColorScheme();
-#endif
 
     connect(QApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, &UIThemeManager::onColorSchemeChanged);
 
     if (m_useCustomTheme)
     {
-        const Path themePath = Preferences::instance()->customUIThemePath();
+        const Path themePath = resolveThemePath(Preferences::instance()->customUIThemePath());
 
         if (themePath.hasExtension(u".qbtheme"_s))
         {
@@ -130,7 +132,6 @@ UIThemeManager *UIThemeManager::instance()
     return m_instance;
 }
 
-#ifdef QBT_HAS_COLORSCHEME_OPTION
 ColorScheme UIThemeManager::colorScheme() const
 {
     return m_colorSchemeSetting.get(ColorScheme::System);
@@ -160,7 +161,6 @@ void UIThemeManager::applyColorScheme() const
         break;
     }
 }
-#endif
 
 TrayIconStyle UIThemeManager::trayIconStyle() const
 {
@@ -321,8 +321,8 @@ void UIThemeManager::applyPalette() const
         {u"Palette.Base"_s, QPalette::Base, QPalette::Normal},
         {u"Palette.AlternateBase"_s, QPalette::AlternateBase, QPalette::Normal},
         {u"Palette.Text"_s, QPalette::Text, QPalette::Normal},
-        {u"Palette.ToolTipBase"_s, QPalette::ToolTipBase, QPalette::Normal},
-        {u"Palette.ToolTipText"_s, QPalette::ToolTipText, QPalette::Normal},
+        {u"Palette.ToolTipBase"_s, QPalette::ToolTipBase, QPalette::All},
+        {u"Palette.ToolTipText"_s, QPalette::ToolTipText, QPalette::All},
         {u"Palette.BrightText"_s, QPalette::BrightText, QPalette::Normal},
         {u"Palette.Highlight"_s, QPalette::Highlight, QPalette::Normal},
         {u"Palette.HighlightedText"_s, QPalette::HighlightedText, QPalette::Normal},

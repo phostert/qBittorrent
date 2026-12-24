@@ -1,6 +1,6 @@
 /*
  * Bittorrent Client using Qt and libtorrent.
- * Copyright (C) 2015-2025  Vladimir Golovnev <glassez@yandex.ru>
+ * Copyright (C) 2015-2026  Vladimir Golovnev <glassez@yandex.ru>
  * Copyright (C) 2006  Christophe Dumez <chris@qbittorrent.org>
  *
  * This program is free software; you can redistribute it and/or
@@ -40,6 +40,7 @@
 #include "sharelimits.h"
 #include "torrentannouncestatus.h"
 #include "torrentcontenthandler.h"
+#include "torrentoperatingmode.h"
 
 class QBitArray;
 class QByteArray;
@@ -62,22 +63,6 @@ namespace BitTorrent
     struct SSLParameters;
     struct TrackerEntry;
     struct TrackerEntryStatus;
-
-    // Using `Q_ENUM_NS()` without a wrapper namespace in our case is not advised
-    // since `Q_NAMESPACE` cannot be used when the same namespace resides at different files.
-    // https://www.kdab.com/new-qt-5-8-meta-object-support-namespaces/#comment-143779
-    inline namespace TorrentOperatingModeNS
-    {
-        Q_NAMESPACE
-
-        enum class TorrentOperatingMode
-        {
-            AutoManaged = 0,
-            Forced = 1
-        };
-
-        Q_ENUM_NS(TorrentOperatingMode)
-    }
 
     enum class TorrentState
     {
@@ -203,7 +188,7 @@ namespace BitTorrent
         virtual bool hasTag(const Tag &tag) const = 0;
         virtual bool addTag(const Tag &tag) = 0;
         virtual bool removeTag(const Tag &tag) = 0;
-        virtual void removeAllTags() = 0;
+        virtual void clearTags() = 0;
 
         virtual int piecesCount() const = 0;
         virtual int piecesHave() const = 0;
